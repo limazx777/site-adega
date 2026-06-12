@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Montar Combo | Adega Madruga da Pinga</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./tailwind-config.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="bg-white text-br-blue font-body antialiased">
+
+    <!-- Aviso de Conexão Firestore (Necessário para o catalogo.js não dar erro de null) -->
+    <div id="conn-alert" class="fixed top-24 left-1/2 -translate-x-1/2 z-[100] bg-red-600 text-white px-6 py-2 rounded-full shadow-lg flex items-center gap-2 text-xs font-bold uppercase tracking-widest transition-all duration-300 opacity-0 pointer-events-none">
+        <iconify-icon icon="lucide:wifi-off" width="16" height="16"></iconify-icon>
+        Conexão com o estoque perdida... tentando reconectar
+    </div>
+
+    <div id="toast" class="toast fixed bottom-6 right-6 z-[100] bg-br-green text-white px-6 py-4 rounded-lg shadow-2xl flex items-center gap-3 border-2 border-br-yellow">
+        <iconify-icon icon="lucide:check-circle" width="20" height="20"></iconify-icon>
+        <span id="toast-message" class="text-sm font-bold">Gol!</span>
+    </div>
+
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-br-blue transition-all duration-200 border-b-4 border-br-yellow">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-14 h-14 overflow-hidden">
+                    <img src="./img/logo.png" alt="Madruga da Pinga" class="w-full h-full object-contain">
+                </div>
+                <div class="leading-tight">
+                    <span class="font-heading text-xl font-bold text-white block">MADRUGA</span>
+                    <span class="font-heading text-xs font-bold text-br-yellow tracking-widest">DA PINGA</span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-4">
+                <a href="catalogo.html" class="text-white px-3 py-2 rounded-full hover:text-br-yellow transition-colors">Voltar</a>
+                <button id="cart-toggle" class="inline-flex items-center gap-2 text-white px-3 py-2 rounded-full hover:text-br-yellow transition-colors">
+                    <iconify-icon icon="lucide:shopping-cart" width="18" height="18"></iconify-icon>
+                    <span id="cart-count" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white text-br-blue font-bold text-xs ml-2">0</span>
+                </button>
+                <button id="mobile-toggle" class="md:hidden w-10 h-10 flex items-center justify-center text-br-yellow">
+                    <iconify-icon icon="lucide:menu" width="28" height="28"></iconify-icon>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="mobile-menu fixed inset-0 z-[60] bg-br-blue">
+        <div class="px-6 h-20 flex items-center justify-between border-b-4 border-br-yellow">
+            <span class="font-heading text-xl font-bold text-white">MADRUGA <span class="text-br-yellow">DA PINGA</span></span>
+            <button id="mobile-close" class="w-10 h-10 flex items-center justify-center text-br-yellow">
+                <iconify-icon icon="lucide:x" width="28" height="28"></iconify-icon>
+            </button>
+        </div>
+        <div class="px-6 pt-10 flex flex-col gap-6">
+            <a href="index.html" class="mobile-link text-4xl font-heading font-bold text-white hover:text-br-yellow transition-colors uppercase">Início</a>
+            <a href="index.html#sobre" class="mobile-link text-4xl font-heading font-bold text-white hover:text-br-yellow transition-colors uppercase">Sobre</a>
+            <a href="catalogo.html" class="mobile-link text-4xl font-heading font-bold text-white hover:text-br-yellow transition-colors uppercase">Catálogo</a>
+            <a href="#contato" class="mobile-link text-4xl font-heading font-bold text-white hover:text-br-yellow transition-colors uppercase">Contato</a>
+            <div class="pt-6 border-t-4 border-br-yellow mt-4">
+                <a href="catalogo.html" class="mobile-link inline-flex items-center gap-2 bg-br-yellow text-br-blue text-lg font-heading font-bold px-8 py-4 rounded-full uppercase">
+                    Voltar
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-panel" class="hidden bg-white border border-gray-200 rounded-3xl shadow-lg p-5 mb-10 fixed right-6 top-28 w-96 z-40">
+        <div class="flex items-center justify-between mb-4">
+            <div>
+                <span class="text-sm font-heading font-bold uppercase text-br-blue">Carrinho</span>
+                <div class="text-sm text-gray-600">Total: <span id="order-total" class="font-bold text-br-blue">R$ 0,00</span></div>
+            </div>
+            <button type="button" id="cart-close" class="text-sm text-gray-500 hover:text-br-blue">Fechar</button>
+        </div>
+
+        <div id="cart-items" class="space-y-4">
+            <p class="text-sm text-gray-500">Seu carrinho ainda está vazio.</p>
+        </div>
+    </div>
+
+    <main class="pt-28 pb-20">
+        <div class="max-w-6xl mx-auto px-6">
+            <section id="montar-combo-page" class="bg-white border-2 border-gray-100 rounded-2xl p-6">
+                <div class="flex flex-col lg:flex-row items-start gap-6">
+                    <div class="flex-1">
+                        <span class="inline-block bg-br-green text-white text-xs font-heading font-bold px-4 py-2 rounded-full mb-4 uppercase">Personalize</span>
+                        <h1 class="font-heading text-3xl md:text-4xl font-bold text-br-blue mb-4">Monte seu Combo Perfeito</h1>
+                        <p class="text-sm text-gray-600 mb-6">Escolha por categorias: bebidas, gelo e acessórios. Ajuste quantidades e aproveite o desconto.</p>
+
+                        <!-- Container de categorias dinâmico (Mesmo ID do catálogo para reaproveitar lógica) -->
+                        <div id="categories-filter-container" class="flex flex-wrap gap-2 mb-6">
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="text-sm font-bold text-br-blue mr-2">Quantidade do Combo</label>
+                            <input id="combo-page-qty" type="number" min="1" value="1" class="w-24 px-3 py-2 border rounded-xl" />
+                        </div>
+                        <div class="mb-4 text-sm">Total do combo: <span id="combo-page-total" class="font-bold text-br-blue">R$ 0,00</span></div>
+                        <div class="mb-4">
+                            <button id="add-combo-page-btn" class="bg-br-blue text-white px-5 py-3 rounded-full font-bold">Adicionar Combo ao Carrinho</button>
+                        </div>
+                    </div>
+
+                    <aside class="w-full lg:w-2/5">
+                        <h3 class="font-heading font-bold text-br-blue mb-3">Itens Disponíveis</h3>
+                        <div id="combo-page-products-list" class="grid grid-cols-1 gap-3 max-h-[620px] overflow-auto"></div>
+                    </aside>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-br-blue pt-16 pb-8 border-t-4 border-br-yellow mt-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                <div class="md:col-span-2">
+                    <a href="index.html" class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-br-yellow rounded-full flex items-center justify-center border-2 border-white">
+                            <iconify-icon icon="lucide:beer" width="22" height="22" class="text-br-blue"></iconify-icon>
+                        </div>
+                        <div class="leading-tight">
+                            <span class="font-heading text-xl font-bold text-white block">MADRUGA</span>
+                            <span class="font-heading text-xs font-bold text-br-yellow tracking-widest">DA PINGA</span>
+                        </div>
+                    </a>
+                    <p class="text-sm text-white/60 font-medium leading-relaxed max-w-sm">O seu time de confiança na hora de abastecer o jogo. Desde 2010 levando gelada e boa vibe pra sua casa.</p>
+                </div>
+            </div>
+            <div class="pt-8 border-t-4 border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+                <span class="text-xs text-white/40 font-medium">© 2026 Adega Madruga da Pinga. Todos os direitos reservados.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="./catalogo.js"></script>
+</body>
+</html>

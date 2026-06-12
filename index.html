@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adega Madruga da Pinga</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./tailwind-config.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+
+</head>
+<body class="bg-white text-br-blue font-body antialiased">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast fixed bottom-6 right-6 z-[100] bg-br-green text-white px-6 py-4 rounded-lg shadow-2xl flex items-center gap-3 border-2 border-br-yellow">
+        <iconify-icon icon="lucide:check-circle" width="20" height="20"></iconify-icon>
+        <span id="toast-message" class="text-sm font-bold">Gol!</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-br-blue transition-all duration-200 border-b-4 border-br-yellow">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#home" class="flex items-center gap-3">
+                <div class="w-14 h-14 overflow-hidden">
+                    <img src="./img/logo.png" alt="Madruga da Pinga" class="w-full h-full object-contain">
+                </div>
+                <div class="leading-tight">
+                    <span class="font-heading text-xl font-bold text-white block">MADRUGA</span>
+                    <span class="font-heading text-xs font-bold text-br-yellow tracking-widest">DA PINGA</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#home" class="text-sm font-bold text-white hover:text-br-yellow transition-colors uppercase">Início</a>
+                <a href="#sobre" class="text-sm font-bold text-white hover:text-br-yellow transition-colors uppercase">Sobre</a>
+                <a href="catalogo.html" class="text-sm font-bold text-white hover:text-br-yellow transition-colors uppercase">Catálogo</a>
+                <a href="#contato" class="text-sm font-bold text-white hover:text-br-yellow transition-colors uppercase">Contato</a>
+            </div>
+
+            <!-- CTA + Mobile Toggle -->
+            <div class="flex items-center gap-4">
+                <a href="catalogo.html" class="hidden md:inline-flex items-center gap-2 bg-br-yellow text-br-blue text-sm font-bold px-5 py-2.5 rounded-full hover:bg-white transition-colors uppercase">
+                    Comprar
+                    <iconify-icon icon="lucide:arrow-right" width="16" height="16"></iconify-icon>
+                </a>
+
+                <a href="catalogo.html" class="hidden md:inline-flex items-center gap-2 text-white px-3 py-2 rounded-full hover:text-br-yellow transition-colors">
+                    <iconify-icon icon="lucide:shopping-cart" width="18" height="18"></iconify-icon>
+                    <span id="cart-count" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white text-br-blue font-bold text-xs ml-2">0</span>
+                </a>
+
+                <!-- Mobile cart link -->
+                <a href="catalogo.html" class="md:hidden w-10 h-10 flex items-center justify-center text-br-yellow">
+                    <iconify-icon icon="lucide:shopping-cart" width="22" height="22"></iconify-icon>
+                </a>
+                <button id="mobile-toggle" class="md:hidden w-10 h-10 flex items-center justify-center text-br-yellow">
+                    <iconify-icon icon="lucide:menu" width="28" height="28"></iconify-icon>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu fixed inset-0 z-[60] bg-br-blue">
+        <div class="px-6 h-20 flex items-center justify-between border-b-4 border-br-yellow">
+            <span class="font-heading text-xl font-bold text-white">MADRUGA <span class="text-br-yellow">DA PINGA</span></span>
+            <button id="mobile-close" class="w-10 h-10 flex items-center justify-center text-br-yellow">
+                <iconify-icon icon="lucide:x" width="28" height="28"></iconify-icon>
+            </button>
+        </div>
+        <div class="px-6 pt-10 flex flex-col gap-6">
+            <a href="#home" class="mobile-link text-4xl font-heading font-bold text-white hover:text-br-yellow transition-colors uppercase">Início</a>
+            <a href="#sobre" class="mobile-link text-4xl font-heading font-bold text-white hover:text-br-yellow transition-colors uppercase">Sobre</a>
+            <a href="catalogo.html" class="mobile-link text-4xl font-heading font-bold text-white hover:text-br-yellow transition-colors uppercase">Catálogo</a>
+            <a href="#contato" class="mobile-link text-4xl font-heading font-bold text-white hover:text-br-yellow transition-colors uppercase">Contato</a>
+            <div class="pt-6 border-t-4 border-br-yellow mt-4">
+                <a href="catalogo.html" class="mobile-link inline-flex items-center gap-2 bg-br-yellow text-br-blue text-lg font-heading font-bold px-8 py-4 rounded-full uppercase">
+                    Comprar Agora
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center overflow-hidden bg-br-blue">
+        <!-- Background Image -->
+        <div class="absolute inset-0">
+                <img src="./img/fundo.jpg" alt="" class="w-full h-full object-cover opacity-20 hero-bg-filter">
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-6 pt-24 pb-16 w-full text-center">
+            <!-- Badge -->
+            <div class="mb-6 inline-flex items-center gap-2 bg-br-green text-white text-xs font-bold px-4 py-2 rounded-full border-2 border-br-yellow uppercase tracking-wider">
+                ⚽ Copa 2026 - Edição Especial
+            </div>
+
+            <!-- Heading -->
+            <h1 class="font-heading text-5xl sm:text-7xl md:text-8xl font-bold uppercase tracking-tight text-white mb-4 leading-[0.9]">
+                A Bebida<br>
+                <span class="text-br-yellow">Do Jogo!</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-base md:text-xl font-medium text-white/80 max-w-2xl mx-auto mb-10">
+                Cerveja gelada, destilado de qualidade e a energia da torcida. A Adega Madruga da Pinga é o seu time na hora do gol!
+            </p>
+
+            <!-- CTAs -->
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="catalogo.html" class="inline-flex items-center gap-2 bg-br-yellow text-br-blue text-lg font-heading font-bold px-8 py-4 rounded-full hover:bg-white transition-colors uppercase shadow-lg">
+                    Ver Catálogo
+                </a>
+                <a href="montar-combo.html" class="inline-flex items-center gap-2 bg-br-green text-white text-lg font-heading font-bold px-8 py-4 rounded-full hover:bg-br-blue transition-colors uppercase shadow-2xl border-4 border-white">
+                    Montar Combo
+                    <iconify-icon icon="lucide:box" width="18" height="18"></iconify-icon>
+                </a>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="mt-20 pt-8 border-t-4 border-br-yellow/30 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+                <div>
+                    <span class="block font-heading text-4xl md:text-5xl font-bold text-br-yellow">5</span>
+                    <span class="text-sm text-white/70 font-bold uppercase mt-1 block">Anos</span>
+                </div>
+                <div>
+                    <span class="block font-heading text-4xl md:text-5xl font-bold text-br-yellow">2k+</span>
+                    <span class="text-sm text-white/70 font-bold uppercase mt-1 block">Clientes</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee Section -->
+    <section class="py-4 bg-br-yellow overflow-hidden border-b-4 border-br-green">
+        <div class="relative">
+            <div class="marquee-track flex whitespace-nowrap items-center">
+                <span class="mx-8 text-xl font-heading font-bold text-br-blue uppercase">Cerveja Gelada ⚽</span>
+                <span class="mx-8 text-xl font-heading font-bold text-br-green uppercase">Chopp ⚽</span>
+                <span class="mx-8 text-xl font-heading font-bold text-br-blue uppercase">Caipirinha ⚽</span>
+                <span class="mx-8 text-xl font-heading font-bold text-br-green uppercase">Whisky ⚽</span>
+                <span class="mx-8 text-xl font-heading font-bold text-br-blue uppercase">Vamos Brasil ⚽</span>
+                <span class="mx-8 text-xl font-heading font-bold text-br-green uppercase">Gol ⚽</span>
+                <span class="mx-8 text-xl font-heading font-bold text-br-blue uppercase">Cerveja Gelada ⚽</span>
+                <span class="mx-8 text-xl font-heading font-bold text-br-green uppercase">Chopp ⚽</span>
+                <span class="mx-8 text-xl font-heading font-bold text-br-blue uppercase">Caipirinha ⚽</span>
+                <span class="mx-8 text-xl font-heading font-bold text-br-green uppercase">Whisky ⚽</span>
+                <span class="mx-8 text-xl font-heading font-bold text-br-blue uppercase">Vamos Brasil ⚽</span>
+                <span class="mx-8 text-xl font-heading font-bold text-br-green uppercase">Gol ⚽</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="py-20 md:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <!-- Image -->
+                <div class="relative">
+                    <div class="aspect-[4/5] rounded-2xl overflow-hidden border-4 border-br-blue">
+                        <img src="./img/tradicao.jpg" alt="Adega Madruga da Pinga" class="w-full h-full object-cover about-image-filter" loading="lazy">
+                    </div>
+                    <!-- Floating Card -->
+                    <div class="absolute -bottom-6 -right-4 md:-right-8 bg-br-yellow text-br-blue p-6 rounded-xl border-4 border-br-green shadow-lg">
+                        <span class="font-heading text-5xl font-bold block">5</span>
+                        <span class="text-sm font-bold uppercase tracking-wider mt-1 block">Anos de Tradição</span>
+                    </div>
+                </div>
+
+                <!-- Text -->
+                <div>
+                    <span class="text-sm font-heading font-bold text-br-green uppercase tracking-widest mb-4 block">Nossa História</span>
+                    <h2 class="font-heading text-4xl md:text-5xl font-bold uppercase tracking-tight text-br-blue mb-6 leading-[1.1]">
+                        O Boteco <span class="text-br-yellow">Do Jogo</span> É Aqui!
+                    </h2>
+                    <div class="space-y-4">
+                        <p class="text-base text-gray-700 font-medium leading-relaxed">
+                            A Adega Madruga da Pinga nasceu da paixão por bebidas e por um bom futebol. Há 5 anos, começamos como uma pequena loja de bairro com um sonho grande: garantir que nenhuma torcida ficasse sem a sua gelada perfeita.
+                        </p>
+                    </div>
+
+                    <!-- Features -->
+                    <div class="mt-10 grid grid-cols-2 gap-4">
+                        <div class="flex items-center gap-3 bg-gray-50 p-4 rounded-lg border-2 border-gray-100">
+                            <div class="w-10 h-10 rounded-lg bg-br-yellow flex items-center justify-center flex-shrink-0">
+                                <iconify-icon icon="lucide:truck" width="20" height="20" class="text-br-blue"></iconify-icon>
+                            </div>
+                            <span class="text-sm font-bold text-br-blue">Entrega Rápida</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-gray-50 p-4 rounded-lg border-2 border-gray-100">
+                            <div class="w-10 h-10 rounded-lg bg-br-blue flex items-center justify-center flex-shrink-0">
+                                <iconify-icon icon="lucide:headphones" width="20" height="20" class="text-white"></iconify-icon>
+                            </div>
+                            <span class="text-sm font-bold text-br-blue">Atendimento Nota 10</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-gray-50 p-4 rounded-lg border-2 border-gray-100">
+                            <div class="w-10 h-10 rounded-lg bg-br-green flex items-center justify-center flex-shrink-0">
+                                <iconify-icon icon="lucide:shield-check" width="20" height="20" class="text-white"></iconify-icon>
+                            </div>
+                            <span class="text-sm font-bold text-br-blue">Origem Certificada</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destaques -->
+    <section class="py-20 md:py-28 bg-gray-50 border-t-4 border-br-blue">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="text-sm font-heading font-bold text-br-green uppercase tracking-widest mb-2 block">Destaques</span>
+                <h2 class="font-heading text-4xl md:text-5xl font-bold uppercase tracking-tight text-br-blue mb-4">
+                    Três itens de primeira para o seu jogo
+                </h2>
+                <p class="text-base text-gray-600 font-medium max-w-lg mx-auto">
+                    Seleção especial escolhida para quem quer brindar com estilo. Confira os favoritos da casa.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="product-card bg-white border-2 border-gray-100 rounded-2xl overflow-hidden">
+                    <div class="aspect-[4/3] overflow-hidden relative">
+                        <img src="https://picsum.photos/seed/cabernet-wine-red/600/450.jpg" alt="Cabernet Sauvignon" class="w-full h-full object-cover hover:scale-110 transition-transform duration-300" loading="lazy">
+                        <div class="absolute top-3 left-3 bg-red-100 text-red-800 text-[10px] font-heading font-bold px-3 py-1 rounded-full uppercase">Vinho</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-heading text-xl font-bold text-br-blue uppercase tracking-tight mb-1">Cabernet Sauvignon</h3>
+                        <span class="text-sm text-gray-500 font-medium">Chile</span>
+                        <div class="flex items-center justify-between mt-4 pt-4 border-t-2 border-gray-50">
+                            <span class="font-heading text-2xl font-bold text-br-green">R$ 89,90</span>
+                            <button class="w-10 h-10 rounded-full bg-br-yellow flex items-center justify-center text-br-blue hover:bg-br-blue hover:text-white transition-colors shadow-sm" onclick="showToast('Cabernet Sauvignon adicionado!')">
+                                <iconify-icon icon="lucide:plus" width="18" height="18"></iconify-icon>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card bg-white border-2 border-gray-100 rounded-2xl overflow-hidden">
+                    <div class="aspect-[4/3] overflow-hidden relative">
+                        <img src="https://picsum.photos/seed/johnnie-walker-scotch/600/450.jpg" alt="Johnnie Walker Black" class="w-full h-full object-cover hover:scale-110 transition-transform duration-300" loading="lazy">
+                        <div class="absolute top-3 left-3 bg-amber-100 text-amber-900 text-[10px] font-heading font-bold px-3 py-1 rounded-full uppercase">Whisky</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-heading text-xl font-bold text-br-blue uppercase tracking-tight mb-1">Johnnie Walker Black</h3>
+                        <span class="text-sm text-gray-500 font-medium">Escócia</span>
+                        <div class="flex items-center justify-between mt-4 pt-4 border-t-2 border-gray-50">
+                            <span class="font-heading text-2xl font-bold text-br-green">R$ 329,90</span>
+                            <button class="w-10 h-10 rounded-full bg-br-yellow flex items-center justify-center text-br-blue hover:bg-br-blue hover:text-white transition-colors shadow-sm" onclick="showToast('Johnnie Walker Black adicionado!')">
+                                <iconify-icon icon="lucide:plus" width="18" height="18"></iconify-icon>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card bg-white border-2 border-gray-100 rounded-2xl overflow-hidden">
+                    <div class="aspect-[4/3] overflow-hidden relative">
+                        <img src="https://picsum.photos/seed/ipa-craft-beer/600/450.jpg" alt="IPA Artesanal 600ml" class="w-full h-full object-cover hover:scale-110 transition-transform duration-300" loading="lazy">
+                        <div class="absolute top-3 left-3 bg-yellow-100 text-yellow-900 text-[10px] font-heading font-bold px-3 py-1 rounded-full uppercase">Cerveja</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-heading text-xl font-bold text-br-blue uppercase tracking-tight mb-1">IPA Artesanal 600ml</h3>
+                        <span class="text-sm text-gray-500 font-medium">Brasil</span>
+                        <div class="flex items-center justify-between mt-4 pt-4 border-t-2 border-gray-50">
+                            <span class="font-heading text-2xl font-bold text-br-green">R$ 24,90</span>
+                            <button class="w-10 h-10 rounded-full bg-br-yellow flex items-center justify-center text-br-blue hover:bg-br-blue hover:text-white transition-colors shadow-sm" onclick="showToast('IPA Artesanal adicionada!')">
+                                <iconify-icon icon="lucide:plus" width="18" height="18"></iconify-icon>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="catalogo.html" class="inline-flex items-center gap-2 bg-br-blue text-white text-lg font-heading font-bold px-10 py-4 rounded-full hover:bg-br-green transition-colors uppercase shadow-lg border-b-4 border-br-blue-dark">
+                    Ver catálogo completo
+                    <iconify-icon icon="lucide:chevron-right" width="20" height="20"></iconify-icon>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlight Section / Combo -->
+    <section class="py-20 md:py-28 bg-br-blue border-t-4 border-br-yellow relative overflow-hidden">
+        <!-- BG Pattern -->
+<div class="absolute inset-0 opacity-5 decorative-dots"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <!-- Text -->
+                <div class="text-white">
+                    <span class="inline-block bg-br-yellow text-br-blue text-xs font-heading font-bold px-4 py-2 rounded-full mb-6 uppercase">⚽ Combo Do Jogo</span>
+                    <h2 class="font-heading text-4xl md:text-5xl font-bold uppercase tracking-tight mb-6 leading-[1.1]">
+                        Kit Torcedor <br><span class="text-br-yellow">Gol De Placa</span>
+                    </h2>
+                    <p class="text-base text-white/80 font-medium leading-relaxed mb-8">
+                        6 Cervejas Artesanais IPA + 1 Cachaça Ouro 500ml + 1 Pacote de Amendoim. Tudo que você precisa pra não perder nenhum lance da seleção!
+                    </p>
+
+                    <div class="flex items-center gap-4 mb-8">
+                        <span class="font-heading text-5xl font-bold text-br-yellow">R$ 199,99</span>
+                        <span class="text-xl text-white/50 line-through font-heading">R$ 339,99</span>
+                        <span class="text-sm font-heading font-bold bg-br-green px-3 py-1 rounded-full text-white">-42%</span>
+                    </div>
+
+                    <a href="catalogo.html" class="inline-flex items-center gap-2 bg-br-yellow text-br-blue text-lg font-heading font-bold px-8 py-4 rounded-full hover:bg-white transition-colors uppercase shadow-lg border-b-4 border-br-yellow">
+                        Adicionar ao Carrinho
+                        <iconify-icon icon="lucide:shopping-cart" width="20" height="20"></iconify-icon>
+                    </a>
+                </div>
+
+                <!-- Image -->
+                <div class="relative flex justify-center">
+                    <div class="w-72 md:w-80">
+                        <div class="aspect-[3/4] rounded-2xl overflow-hidden border-4 border-br-yellow shadow-2xl">
+                            <img src="./img/kit.jfif" alt="Kit Torcedor" class="w-full h-full object-cover about-image-filter" loading="lazy">
+                        </div>
+                        <!-- Badge -->
+                        <div class="absolute -top-4 -right-4 bg-br-green text-white text-lg font-heading font-bold w-20 h-20 rounded-full flex items-center justify-center border-4 border-white shadow-lg transform rotate-12">
+                            GOL!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Local & Info Section -->
+    <section id="contato" class="py-20 md:py-28 bg-white border-t-4 border-br-green">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                <!-- Info Column -->
+                <div>
+                    <span class="text-sm font-heading font-bold text-br-green uppercase tracking-widest mb-2 block">Onde Estamos</span>
+                    <h2 class="font-heading text-4xl md:text-5xl font-bold uppercase tracking-tight text-br-blue mb-6 leading-[1.1]">
+                        Bateu A Sede? <br><span class="text-br-yellow">Vem Pro Madruga!</span>
+                    </h2>
+                    <p class="text-base text-gray-700 font-medium leading-relaxed mb-10 max-w-md">
+                        Estamos localizados no coração da cidade, prontos para garantir que sua resenha ou seu jogo nunca fiquem sem a bebida perfeita.
+                    </p>
+
+                    <!-- Contact/Info Cards -->
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-xl border-2 border-gray-100">
+                            <div class="w-12 h-12 rounded-xl bg-br-blue flex items-center justify-center flex-shrink-0">
+                                <iconify-icon icon="lucide:map-pin" width="22" height="22" class="text-br-yellow"></iconify-icon>
+                            </div>
+                            <div>
+                                <span class="text-sm font-bold text-br-blue block">Endereço</span>
+                                <span class="text-sm text-gray-600 font-medium">R. Joseane, 280 — Lago da Pedra, MA</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-xl border-2 border-gray-100">
+                            <div class="w-12 h-12 rounded-xl bg-br-green flex items-center justify-center flex-shrink-0">
+                                <iconify-icon icon="lucide:clock" width="22" height="22" class="text-white"></iconify-icon>
+                            </div>
+                            <div>
+                                <span class="text-sm font-bold text-br-blue block">Horário de Atendimento</span>
+                                <span class="text-sm text-gray-600 font-medium">Seg a Qui: 10h — 22h | Sex e Sáb: 10h — 02h</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-xl border-2 border-gray-100">
+                            <div class="w-12 h-12 rounded-xl bg-br-yellow flex items-center justify-center flex-shrink-0">
+                                <iconify-icon icon="lucide:phone" width="22" height="22" class="text-br-blue"></iconify-icon>
+                            </div>
+                            <div>
+                                <span class="text-sm font-bold text-br-blue block">WhatsApp / Fone</span>
+                                <a href="tel:+5511999999999" class="text-sm text-gray-600 font-medium hover:text-br-green transition-colors">(11) 99999-9999</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GPS Button -->
+                    <div class="mt-8">
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=R.+Joseane,+280,+Lago+da+Pedra+-+MA,+65715-000" target="_blank" class="inline-flex items-center gap-2 bg-br-blue text-white px-8 py-4 rounded-full font-heading font-bold hover:bg-br-green transition-all shadow-lg hover:shadow-xl w-full sm:w-auto justify-center">
+                            <iconify-icon icon="lucide:navigation" width="20" height="20" class="text-br-yellow"></iconify-icon>
+                            Como Chegar (Abrir GPS)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Visual / Map Area -->
+                <div class="relative">
+                    <div class="aspect-video lg:aspect-square bg-gray-200 rounded-3xl overflow-hidden border-4 border-br-blue shadow-2xl">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d312.6619327942429!2d-45.12906046918998!3d-4.555283868611719!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x92cca822378040cb%3A0x71d4f708b29dcd81!2sR.%20Joseane%2C%20280%2C%20Lago%20da%20Pedra%20-%20MA%2C%2065715-000!5e1!3m2!1spt-BR!2sbr!4v1781142302522!5m2!1spt-BR!2sbr" 
+                            class="w-full h-full" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-br-blue pt-16 pb-8 border-t-4 border-br-yellow">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                <!-- Brand -->
+                <div class="md:col-span-2">
+                    <a href="#home" class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-br-yellow rounded-full flex items-center justify-center border-2 border-white">
+                            <iconify-icon icon="lucide:beer" width="22" height="22" class="text-br-blue"></iconify-icon>
+                        </div>
+                        <div class="leading-tight">
+                            <span class="font-heading text-xl font-bold text-white block">MADRUGA</span>
+                            <span class="font-heading text-xs font-bold text-br-yellow tracking-widest">DA PINGA</span>
+                        </div>
+                    </a>
+                    <p class="text-sm text-white/60 font-medium leading-relaxed max-w-sm">
+                        O seu time de confiança na hora de abastecer o jogo. Desde 2010 levando gelada e boa vibe pra sua casa.
+                    </p>
+                    <div class="mt-6 flex items-center gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-br-yellow hover:bg-br-yellow hover:text-br-blue transition-colors">
+                            <iconify-icon icon="lucide:instagram" width="20" height="20"></iconify-icon>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-br-yellow hover:bg-br-yellow hover:text-br-blue transition-colors">
+                            <iconify-icon icon="lucide:facebook" width="20" height="20"></iconify-icon>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-br-yellow hover:bg-br-yellow hover:text-br-blue transition-colors">
+                            <iconify-icon icon="lucide:message-circle" width="20" height="20"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+
+            <!-- Bottom -->
+            <div class="pt-8 border-t-4 border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+                <span class="text-xs text-white/40 font-medium">© 2026 Adega Madruga da Pinga. Todos os direitos reservados.</span>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-xs text-white/40 hover:text-white/70 transition-colors font-medium">Privacidade</a>
+                    <a href="#" class="text-xs text-white/40 hover:text-white/70 transition-colors font-medium">Termos</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Alterado para type="module" para permitir imports futuros do Firebase aqui também -->
+    <script type="module" src="index.js"></script>
+</body>
+</html>
